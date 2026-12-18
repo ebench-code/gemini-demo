@@ -15,8 +15,9 @@ export class QualificationPage {
     return (await this.page.textContent('[data-testid="qualification-status"]')) ?? '';
   }
 
-  // Known gap: secondary unit verification for MDU_PENDING addresses is not wired up yet.
   async submitSecondaryUnit(unit: string): Promise<string> {
-    return "";
+    await this.page.fill('[data-testid="secondary-unit-input"]', unit);
+    await this.page.click('[data-testid="verify-unit-btn"]');
+    return (await this.page.textContent('[data-testid="unit-result"]')) ?? '';
   }
 }
